@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes" />
 <title>Taller · Control de vehículos</title>
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <!-- Etiquetas para que, cuando el archivo esté alojado en una web (https),
      se pueda instalar en la pantalla de inicio y se abra sin la barra de
      direcciones del navegador (como una app). En un archivo local (content://
@@ -12,10 +13,10 @@
      una vez subido a un hosting con https. -->
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
 <meta name="apple-mobile-web-app-title" content="Taller" />
 <meta name="theme-color" content="#1c1917" />
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Taller%20%C2%B7%20Control%20de%20veh%C3%ADculos%22%2C%22short_name%22%3A%22Taller%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f5f4%22%2C%22theme_color%22%3A%22%231c1917%22%2C%22icons%22%3A%5B%5D%7D" />
+<link rel="manifest" href="manifest.json" />
 <!-- Se abren las conexiones con antelación y se fijan las versiones de las
      librerías: con "@babel/standalone" sin versión, unpkg redirige y el
      navegador no puede guardarlo en caché, así que se re-descargaba (~3 MB)
@@ -25,6 +26,16 @@
 <link rel="preconnect" href="https://unpkg.com" crossorigin />
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+<script>
+  // Registra el service worker (solo funciona con https, p. ej. GitHub Pages).
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function (e) {
+        console.warn("No se pudo registrar el service worker:", e);
+      });
+    });
+  }
+</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 <script type="importmap">
@@ -91,6 +102,9 @@ const firebaseConfig = {
   messagingSenderId: "269971019729",
   appId: "1:269971019729:web:c15713f8f6c07c4d4172f0",
 };
+
+/* Logo del taller (RYM), incrustado para que se vea siempre, incluso sin conexión. */
+const LOGO_SRC = "data:image/png;base64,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";
 
 const FIREBASE_CONFIGURED = firebaseConfig.apiKey !== "TU_API_KEY";
 
@@ -2830,8 +2844,8 @@ function CarListScreen({
               aria-label="Historial del taller"
               className="flex items-center gap-2 active:scale-95 transition"
             >
-              <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center">
-                <Wrench size={16} className="text-stone-900" />
+              <div className="bg-white rounded-lg p-0.5 flex items-center justify-center flex-shrink-0">
+                <img src={LOGO_SRC} alt="RYM" className="h-9 w-auto" draggable={false} />
               </div>
               <div className="text-left">
                 <p className="font-semibold leading-tight uppercase">Taller</p>
@@ -3204,7 +3218,7 @@ function LoginGate({ children }) {
     <div className="min-h-screen flex items-center justify-center bg-stone-100 p-4">
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-lg p-6 w-full max-w-xs">
         <div className="flex flex-col items-center mb-4">
-          <Wrench size={28} className="text-amber-600 mb-2" />
+          <img src={LOGO_SRC} alt="RYM" className="h-16 w-auto mb-2" draggable={false} />
           <h1 className="text-lg font-bold text-black">Acceso al taller</h1>
         </div>
         <input
