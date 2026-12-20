@@ -5,7 +5,7 @@
      yendo directas a internet, el motor "local primero" ya gestiona el offline.
    - Para publicar una versión nueva de la app, sube el index.html a GitHub y,
      si quieres forzar la limpieza de la caché, cambia el número de VERSION. */
-const VERSION = "taller-v2";
+const VERSION = "taller-v3";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 // Dominios de librerías con versión fija: se sirven de caché y no se vuelven a pedir.

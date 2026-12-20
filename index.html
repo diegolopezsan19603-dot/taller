@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
 <title>Taller · Control de vehículos</title>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -13,9 +13,9 @@
      una vez subido a un hosting con https. -->
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Taller" />
-<meta name="theme-color" content="#1c1917" />
+<meta name="theme-color" content="#002365" />
 <link rel="manifest" href="manifest.json" />
 <!-- Se abren las conexiones con antelación y se fijan las versiones de las
      librerías: con "@babel/standalone" sin versión, unpkg redirige y el
@@ -37,6 +37,13 @@
   }
 </script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  // Colores del logo RYM (azul marino)
+  tailwind.config = { theme: { extend: { colors: { brand: {
+    50: '#eef2f9', 100: '#dce5f4', 200: '#b9cae6', 300: '#8aa4d0', 400: '#4f72b0',
+    500: '#1f4488', 600: '#002365', 700: '#001c52', 800: '#00163f', 900: '#000f2c'
+  } } } } };
+</script>
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 <script type="importmap">
 {
@@ -54,7 +61,7 @@
 }
 </script>
 <style>
-  html, body { margin: 0; padding: 0; background: #f5f5f4; overscroll-behavior-y: contain; }
+  html, body { margin: 0; padding: 0; background: #eef2f9; overscroll-behavior-y: contain; }
   html, body, button, input, textarea, select {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
@@ -67,7 +74,7 @@
   <!-- Pantalla de carga inmediata: se ve mientras se descargan y preparan
        las librerías (antes la pantalla estaba en blanco). React la sustituye
        en cuanto arranca. -->
-  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f4;color:#000;font-size:14px;font-weight:500;text-transform:uppercase;">Cargando taller...</div>
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef2f9;color:#000;font-size:14px;font-weight:500;text-transform:uppercase;">Cargando taller...</div>
 </div>
 
 <script type="text/babel" data-type="module" data-presets="react">
@@ -77,7 +84,7 @@ import { createPortal } from "react-dom";
 import {
   User, Car, Phone, Gauge, Camera, X, Plus, Check, Package,
   Wrench, ClipboardList, ChevronLeft, Trash2, Edit3, Clock,
-  CheckCircle2, AlertCircle, RefreshCw, Maximize2, Minimize2, Mic, MicOff, Share2
+  CheckCircle2, AlertCircle, RefreshCw, Mic, MicOff, Share2
 } from "lucide-react";
 import { initializeApp } from "firebase/app";
 import {
@@ -1972,7 +1979,7 @@ function PartCard({ part, onUpdate, onDelete, onOpenPhoto }) {
               className={`flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg border-2 transition ${
                 listeningName
                   ? "bg-red-600 text-white border-red-600 animate-pulse"
-                  : "bg-white text-amber-600 border-stone-300 hover:border-amber-400 hover:text-amber-700"
+                  : "bg-white text-brand-600 border-stone-300 hover:border-brand-400 hover:text-brand-700"
               }`}
             >
               {listeningName ? <MicOff size={19} /> : <Mic size={19} />}
@@ -2045,7 +2052,7 @@ function PartCard({ part, onUpdate, onDelete, onOpenPhoto }) {
                       onUpdate({ ...part, supplier: val });
                     }
                   }}
-                  className="w-full text-sm px-2.5 py-2 rounded-md border-2 border-stone-300 outline-none focus:border-amber-500 uppercase text-black font-medium bg-white"
+                  className="w-full text-sm px-2.5 py-2 rounded-md border-2 border-stone-300 outline-none focus:border-brand-600 uppercase text-black font-medium bg-white"
                 >
                   <option value="">PEDIDO EN...</option>
                   {SUPPLIER_OPTIONS.map((opt) => (
@@ -2065,7 +2072,7 @@ function PartCard({ part, onUpdate, onDelete, onOpenPhoto }) {
                       onUpdate({ ...part, supplier: val });
                     }}
                     placeholder="ESCRIBE EL PROVEEDOR"
-                    className="w-full text-sm px-2.5 py-2 rounded-md border-2 border-stone-300 outline-none focus:border-amber-500 uppercase text-black font-medium"
+                    className="w-full text-sm px-2.5 py-2 rounded-md border-2 border-stone-300 outline-none focus:border-brand-600 uppercase text-black font-medium"
                   />
                 )}
               </div>
@@ -2315,8 +2322,9 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   return (
-    <div className="min-h-screen bg-stone-100">
-      <div className="sticky top-0 z-10 bg-stone-900 text-white px-4 py-3 flex items-center gap-3 shadow">
+    <div className="min-h-screen bg-brand-50">
+      <div className="sticky top-0 z-10 bg-brand-600 text-white px-4 pb-3 flex items-center gap-3 shadow"
+        style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 0.75rem)" }}>
         <button onClick={onBack} aria-label="Volver">
           <ChevronLeft size={22} />
         </button>
@@ -2330,7 +2338,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
             <CheckCircle2 size={13} /> Terminado
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-xs font-medium bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30 uppercase">
+          <span className="flex items-center gap-1 text-xs font-medium bg-white/15 text-white px-2.5 py-1 rounded-full border border-white/30 uppercase">
             <Clock size={13} /> Pendiente
           </span>
         )}
@@ -2344,7 +2352,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
           <select
             value={localCar.mechanic || ""}
             onChange={(e) => patch({ mechanic: e.target.value })}
-            className="w-full px-3 py-3 text-base font-bold text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500 bg-white"
+            className="w-full px-3 py-3 text-base font-bold text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600 bg-white"
           >
             <option value="">SIN ASIGNAR</option>
             <option value="Francisco">FRANCISCO</option>
@@ -2366,7 +2374,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
               <UppercaseField
                 value={localCar.plate}
                 onChange={(val) => patch({ plate: val })}
-                className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500"
+                className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600"
               />
             </div>
             <div>
@@ -2378,7 +2386,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
                 inputMode="numeric"
                 value={localCar.km}
                 onChange={(e) => patch({ km: e.target.value })}
-                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500"
+                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600"
               />
             </div>
             <div>
@@ -2405,7 +2413,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
               <UppercaseField
                 value={localCar.clientName}
                 onChange={(val) => patch({ clientName: val })}
-                className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500"
+                className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600"
               />
             </div>
             <div>
@@ -2415,7 +2423,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
               <input
                 value={localCar.clientPhone}
                 onChange={(e) => patch({ clientPhone: e.target.value })}
-                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500"
+                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600"
               />
             </div>
             <div>
@@ -2437,7 +2445,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
             </h2>
             <button
               onClick={addPart}
-              className="flex items-center gap-1.5 text-sm font-bold text-amber-700 bg-amber-50 border-2 border-amber-200 px-3 py-2 rounded-lg hover:bg-amber-100"
+              className="flex items-center gap-1.5 text-sm font-bold text-brand-600 bg-brand-50 border-2 border-brand-200 px-3 py-2 rounded-lg hover:bg-brand-100"
             >
               <Plus size={16} /> Añadir pieza
             </button>
@@ -2474,7 +2482,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
                 value={localCar.laborHours}
                 onChange={(e) => patch({ laborHours: e.target.value })}
                 placeholder="0"
-                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500"
+                className="w-full mt-1 px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600"
               />
             </div>
             {speechSupported && (
@@ -2485,7 +2493,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
                 className={`flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg border-2 transition ${
                   listening
                     ? "bg-red-600 text-white border-red-600 animate-pulse"
-                    : "bg-white text-amber-600 border-stone-300 hover:border-amber-400 hover:text-amber-700"
+                    : "bg-white text-brand-600 border-stone-300 hover:border-brand-400 hover:text-brand-700"
                 }`}
               >
                 {listening ? <MicOff size={19} /> : <Mic size={19} />}
@@ -2501,7 +2509,7 @@ function CarDetail({ car, onBack, onUpdate, onDelete }) {
             onChange={(val) => patch({ notes: val })}
             rows={5}
             placeholder="DESCRIBE QUÉ SE HA HECHO AL VEHÍCULO..."
-            className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500 resize-none"
+            className="w-full mt-1 px-3 py-3 text-base font-medium text-black uppercase rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600 resize-none"
           />
         </section>
 
@@ -2634,7 +2642,7 @@ function CarListItem({ car, onOpen, selectionMode, selected, onToggleSelect, onL
       onMouseLeave={clearLongPressTimer}
       className={`relative w-full text-left bg-white rounded-xl overflow-hidden active:scale-[0.99] transition ${
         selected
-          ? "border-[5px] border-amber-500"
+          ? "border-[5px] border-brand-600"
           : car.noted
           ? "border-[5px] border-green-500"
           : "border border-stone-200 hover:border-stone-300"
@@ -2643,13 +2651,13 @@ function CarListItem({ car, onOpen, selectionMode, selected, onToggleSelect, onL
       {selectionMode && (
         <div
           className={`absolute top-2 left-2 z-[5] w-6 h-6 rounded-full border-2 flex items-center justify-center shadow ${
-            selected ? "bg-amber-500 border-amber-500" : "bg-white/90 border-stone-400"
+            selected ? "bg-brand-600 border-brand-600" : "bg-white/90 border-stone-400"
           }`}
         >
           {selected && <Check size={15} className="text-white" />}
         </div>
       )}
-      <div className="relative w-full h-48 bg-stone-100">
+      <div className="relative w-full h-48 bg-brand-50">
         {thumb ? (
           <img src={thumb.thumb || thumb.data} alt="" className="w-full h-full object-cover" />
         ) : (
@@ -2734,17 +2742,11 @@ function CarListScreen({
     : !syncInfo.online
     ? { text: "Sin conexión", dot: "bg-amber-500" }
     : { text: "Sincronizado", dot: "bg-green-500" };
-  const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [manualRefreshing, setManualRefreshing] = useState(false);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
   const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
 
-  useEffect(() => {
-    const handleChange = () => setIsFullscreen(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", handleChange);
-    return () => document.removeEventListener("fullscreenchange", handleChange);
-  }, []);
 
   useEffect(() => {
     // Sale del modo selección si se cambia de pestaña
@@ -2752,17 +2754,6 @@ function CarListScreen({
     setSelectedIds([]);
   }, [filter]);
 
-  const toggleFullscreen = async () => {
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else {
-        await document.documentElement.requestFullscreen({ navigationUI: "hide" });
-      }
-    } catch (err) {
-      console.error("No se pudo cambiar el modo pantalla completa:", err);
-    }
-  };
 
   const handleManualRefresh = async () => {
     setManualRefreshing(true);
@@ -2806,9 +2797,9 @@ function CarListScreen({
   };
 
   return (
-    <div className="min-h-screen bg-stone-100">
+    <div className="min-h-screen bg-brand-50">
       <div
-        className="flex items-center justify-center overflow-hidden transition-[height] duration-150 ease-out bg-stone-100"
+        className="flex items-center justify-center overflow-hidden transition-[height] duration-150 ease-out bg-brand-50"
         style={{ height: indicatorHeight }}
       >
         <RefreshCw
@@ -2817,7 +2808,8 @@ function CarListScreen({
           style={!refreshing ? { transform: `rotate(${pullDistance * 3}deg)` } : undefined}
         />
       </div>
-      <div className="sticky top-0 z-10 bg-stone-900 text-white px-4 pt-4 pb-3 shadow">
+      <div className="sticky top-0 z-10 bg-brand-600 text-white px-4 pb-3 shadow"
+        style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 1rem)" }}>
         {selectionMode ? (
           <div className="flex items-center justify-between mb-3">
             <button
@@ -2861,42 +2853,35 @@ function CarListScreen({
               <button
                 onClick={handleManualRefresh}
                 aria-label={dataStale ? "Hay cambios nuevos, tocar para actualizar" : "Actualizar"}
-                className="relative text-white"
+                className="relative text-white p-2.5 -m-2.5"
               >
                 <RefreshCw size={22} className={manualRefreshing ? "animate-spin" : ""} />
                 {dataStale && !manualRefreshing && (
-                  <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 border-2 border-stone-900 flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 border-2 border-brand-600 flex items-center justify-center">
                     <span className="text-[9px] font-black text-white leading-none">!</span>
                   </span>
                 )}
-              </button>
-              <button
-                onClick={toggleFullscreen}
-                aria-label={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
-                className="text-white"
-              >
-                {isFullscreen ? <Minimize2 size={24} /> : <Maximize2 size={24} />}
               </button>
             </div>
           </div>
         )}
 
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <button
             onClick={() => setFilter("pendiente")}
-            className={`flex-1 min-w-0 flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] leading-tight font-bold uppercase whitespace-nowrap transition ${
-              filter === "pendiente" ? "bg-amber-500 text-stone-900" : "bg-stone-800 text-white"
+            className={`flex-1 min-w-0 flex items-center justify-center gap-2 py-4 px-2 rounded-xl text-sm leading-tight font-bold uppercase whitespace-nowrap active:scale-[0.97] transition ${
+              filter === "pendiente" ? "bg-white text-brand-600" : "bg-white/10 text-white"
             }`}
           >
-            <Clock size={12} className="shrink-0" /> Pend. ({pendingCount})
+            <Clock size={22} className="shrink-0" /> Pendientes ({pendingCount})
           </button>
           <button
             onClick={() => setFilter("terminado")}
-            className={`flex-1 min-w-0 flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] leading-tight font-bold uppercase whitespace-nowrap transition ${
-              filter === "terminado" ? "bg-green-500 text-stone-900" : "bg-stone-800 text-white"
+            className={`flex-1 min-w-0 flex items-center justify-center gap-2 py-4 px-2 rounded-xl text-sm leading-tight font-bold uppercase whitespace-nowrap active:scale-[0.97] transition ${
+              filter === "terminado" ? "bg-white text-brand-600" : "bg-white/10 text-white"
             }`}
           >
-            <CheckCircle2 size={12} className="shrink-0" /> Term. ({doneCount})
+            <CheckCircle2 size={22} className="shrink-0" /> Terminados ({doneCount})
           </button>
         </div>
       </div>
@@ -2906,7 +2891,7 @@ function CarListScreen({
             {filter !== "terminado" && (
               <button
                 onClick={onCreate}
-                className="w-full flex items-center justify-center gap-2 py-3 mb-4 rounded-xl border-2 border-dashed border-stone-300 text-black font-bold uppercase hover:border-amber-400 hover:text-amber-600 transition"
+                className="w-full flex items-center justify-center gap-2 py-3 mb-4 rounded-xl border-2 border-dashed border-stone-300 text-black font-bold uppercase hover:border-brand-400 hover:text-brand-600 transition"
               >
                 <Plus size={18} /> Registrar nuevo vehículo
               </button>
@@ -3015,11 +3000,12 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
         />
       )}
       <div
-        className={`fixed top-0 right-0 h-full w-[85vw] max-w-sm bg-stone-100 z-50 shadow-2xl transition-transform duration-200 ease-out flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[85vw] max-w-sm bg-brand-50 z-50 shadow-2xl transition-transform duration-200 ease-out flex flex-col ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="bg-stone-900 text-white px-4 py-3.5 flex items-center justify-between shadow">
+        <div className="bg-brand-600 text-white px-4 pb-3.5 flex items-center justify-between shadow"
+          style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 0.875rem)" }}>
           <p className="font-semibold uppercase">Historial del taller</p>
           <button onClick={onClose} aria-label="Cerrar">
             <X size={22} />
@@ -3039,7 +3025,7 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
                   <button
                     key={c.id}
                     onClick={() => onOpenCar(c.id)}
-                    className="w-full text-left bg-white rounded-lg border-2 border-stone-200 px-3 py-2.5 hover:border-amber-400 active:scale-[0.99] transition"
+                    className="w-full text-left bg-white rounded-lg border-2 border-stone-200 px-3 py-2.5 hover:border-brand-400 active:scale-[0.99] transition"
                   >
                     <p className="text-sm font-medium text-black uppercase leading-snug">
                       {(c.mechanic || "SIN ASIGNAR")} completó un{" "}
@@ -3065,7 +3051,7 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
                   <button
                     key={c.id}
                     onClick={() => onOpenCar(c.id)}
-                    className="w-full text-left bg-white rounded-lg border-2 border-stone-200 px-3 py-2.5 hover:border-amber-400 active:scale-[0.99] transition space-y-1"
+                    className="w-full text-left bg-white rounded-lg border-2 border-stone-200 px-3 py-2.5 hover:border-brand-400 active:scale-[0.99] transition space-y-1"
                   >
                     <p className="text-sm font-bold text-black uppercase">{c.orderCode}</p>
                     {c.toOrder.length > 0 && (
@@ -3112,7 +3098,7 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
               <div className="flex flex-col gap-2 pt-1">
                 <button
                   onClick={onSyncFull}
-                  className="w-full py-2.5 rounded-lg bg-stone-800 text-white text-sm font-bold uppercase active:scale-[0.99] transition"
+                  className="w-full py-2.5 rounded-lg bg-brand-600 text-white text-sm font-bold uppercase active:scale-[0.99] transition"
                 >
                   Sincronizar todo ahora
                 </button>
@@ -3120,7 +3106,7 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
                   <button
                     onClick={onUpgradeThumbs}
                     disabled={!!thumbUpgrade}
-                    className="w-full py-2.5 rounded-lg bg-amber-600 text-white text-sm font-bold uppercase disabled:opacity-60 active:scale-[0.99] transition"
+                    className="w-full py-2.5 rounded-lg bg-brand-600 text-white text-sm font-bold uppercase disabled:opacity-60 active:scale-[0.99] transition"
                   >
                     {thumbUpgrade
                       ? `Mejorando… ${thumbUpgrade.done}/${thumbUpgrade.total}`
@@ -3131,7 +3117,7 @@ function WorkshopSidebar({ open, onClose, cars, onOpenCar, sync, legacyCount, mi
                   <button
                     onClick={onMigrate}
                     disabled={!!migration}
-                    className="w-full py-2.5 rounded-lg bg-amber-600 text-white text-sm font-bold uppercase disabled:opacity-60 active:scale-[0.99] transition"
+                    className="w-full py-2.5 rounded-lg bg-brand-600 text-white text-sm font-bold uppercase disabled:opacity-60 active:scale-[0.99] transition"
                   >
                     {migration
                       ? `Optimizando… ${migration.done}/${migration.total}`
@@ -3208,14 +3194,14 @@ function LoginGate({ children }) {
 
   if (user === undefined) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-100">
+      <div className="min-h-screen flex items-center justify-center bg-brand-50">
         <p className="text-black text-sm font-medium uppercase">Cargando taller...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-stone-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-brand-50 p-4">
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-lg p-6 w-full max-w-xs">
         <div className="flex flex-col items-center mb-4">
           <img src={LOGO_SRC} alt="RYM" className="h-16 w-auto mb-2" draggable={false} />
@@ -3228,7 +3214,7 @@ function LoginGate({ children }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
-          className="w-full px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500 mb-3"
+          className="w-full px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600 mb-3"
         />
         <input
           type="password"
@@ -3236,13 +3222,13 @@ function LoginGate({ children }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Contraseña"
-          className="w-full px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-amber-500 mb-3"
+          className="w-full px-3 py-3 text-base font-medium text-black rounded-lg border-2 border-stone-300 outline-none focus:border-brand-600 mb-3"
         />
         {error && <p className="text-sm font-semibold text-red-600 mb-3">{error}</p>}
         <button
           type="submit"
           disabled={checking || !email || !password}
-          className="w-full py-3 rounded-lg bg-amber-600 text-white font-bold uppercase disabled:opacity-50"
+          className="w-full py-3 rounded-lg bg-brand-600 text-white font-bold uppercase disabled:opacity-50"
         >
           {checking ? "Comprobando..." : "Entrar"}
         </button>
@@ -3413,7 +3399,7 @@ function App() {
   const firstLoad = sync.ready && !sync.hasSynced && cars.length === 0;
   if (!sync.ready || (firstLoad && !sync.lastError)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-100">
+      <div className="min-h-screen flex items-center justify-center bg-brand-50">
         <p className="text-black text-sm font-medium uppercase">
           {sync.progress ? `Cargando taller... ${sync.progress.done}/${sync.progress.total}` : "Cargando taller..."}
         </p>
@@ -3423,14 +3409,14 @@ function App() {
 
   if (firstLoad && sync.lastError) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-100 px-6">
+      <div className="min-h-screen flex items-center justify-center bg-brand-50 px-6">
         <div className="max-w-sm w-full bg-white border border-red-200 rounded-xl p-5 text-center">
           <AlertCircle className="mx-auto text-red-500 mb-2" size={28} />
           <p className="text-stone-700 font-medium mb-1">No se pudieron cargar los datos</p>
           <p className="text-sm text-black break-words mb-4">{sync.lastError}</p>
           <button
             onClick={() => LocalFirst.syncNow({ full: true }).catch(() => {})}
-            className="w-full bg-amber-500 text-white text-sm font-medium py-2 rounded-lg hover:bg-amber-600 transition"
+            className="w-full bg-brand-600 text-white text-sm font-medium py-2 rounded-lg hover:bg-brand-700 transition"
           >
             Reintentar
           </button>
